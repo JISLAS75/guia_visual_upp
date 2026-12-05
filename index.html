@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Visual UPP</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="encabezado">
+        <div class="encabezado-contenido">
+            <div class="encabezado-icono" aria-hidden="true">
+                <img src="fotos/logo.jpeg" alt="Logo UPP" style="height: 55px; width: auto; object-fit: contain; border-radius: 8px;">
+            </div>
+            <div>
+                <h1 class="titulo-principal">Guía Visual UPP</h1>
+                <p class="subtitulo">Toca cualquier edificio o zona para explorar todas sus fotos</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cuadrícula de edificios -->
+    <main class="contenedor-principal">
+        <section id="cuadricula-edificios" class="cuadricula-edificios" aria-label="Listado de edificios y zonas de la UPP">
+            <!-- Las tarjetas se llenan desde galeria.js -->
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="pie-pagina">
+        <strong>Guía Visual UPP</strong> &middot; Universidad Politécnica de Pachuca
+    </footer>
+
+    <!-- Visor de fotos -->
+    <div id="visor-fotos" class="visor-fotos" role="dialog" aria-modal="true" aria-labelledby="visor-edificio">
+        <div class="visor-encabezado">
+            <div class="visor-titulos">
+                <h2 id="visor-edificio" class="visor-edificio">Edificio</h2>
+                <div id="visor-contador" class="visor-contador">1 / 1</div>
+            </div>
+            <div class="visor-acciones">
+                <div class="controles-zoom" aria-label="Controles de zoom">
+                    <button type="button" class="boton-zoom" onclick="cambiarZoom(-0.35)" aria-label="Alejar" title="Alejar">−</button>
+                    <button type="button" class="boton-zoom boton-reiniciar" onclick="reiniciarZoom()" title="Restablecer zoom">
+                        <span id="etiqueta-zoom">100%</span>
+                    </button>
+                    <button type="button" class="boton-zoom" onclick="cambiarZoom(0.35)" aria-label="Acercar" title="Acercar">+</button>
+                </div>
+                <button type="button" class="boton-cerrar" onclick="cerrarVisor()" aria-label="Cerrar galería" title="Cerrar (Esc)">✕</button>
+            </div>
+        </div>
+
+        <div class="visor-area-imagen">
+            <div id="visor-lienzo" class="visor-lienzo">
+                <img id="imagen-grande" class="imagen-grande" src="" alt="" draggable="false">
+            </div>
+
+            <div id="aviso-arrastre" class="aviso-arrastre">Arrastra la imagen para desplazarte</div>
+
+            <button type="button" id="btn-anterior" class="flecha anterior" onclick="fotoAnterior()" aria-label="Foto anterior" title="Anterior">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <button type="button" id="btn-siguiente" class="flecha siguiente" onclick="fotoSiguiente()" aria-label="Foto siguiente" title="Siguiente">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="visor-pie">
+            <div class="visor-pie-contenido">
+                <div class="datos-foto">
+                    <span id="nombre-foto" class="nombre-foto">Título de foto</span>
+                </div>
+                <div id="tira-miniaturas" class="tira-miniaturas" aria-label="Miniaturas del edificio">
+                    <!-- Miniaturas generadas desde galeria.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Archivo JavaScript externo -->
+    <script src="galeria.js"></script>
+</body>
+</html>
