@@ -1,8 +1,5 @@
-// Lista de edificios y sus fotos
-// Carpeta donde están guardadas todas las imágenes
-const CARPETA_FOTOS = 'fotos/';
 
-// Lista de edificios y sus fotos
+const CARPETA_FOTOS = 'fotos/';
 const edificios = [
     {
         id: 'acceso-explanada-servicios',
@@ -174,18 +171,18 @@ const edificios = [
     {
         id: 'otras-zonas',
         nombre: 'Otras Zonas',
-        descripcion: 'Puntos adicionales del campus y fotografías pendientes por ubicar.',
+        descripcion: 'Puntos adicionales del campus',
         fotos: [
             { archivo: 'zonadefisio3.jpeg', titulo: 'El AJEDREZ' },
             { archivo: 'Entrada2.jpeg', titulo: 'Paso Hacia Biblioteca' },
-            { archivo: 'chequeoprofes.jpeg', titulo: 'Zona de Chequeo de Profesores' },
+            { archivo: 'Chequeoprofes.jpeg', titulo: 'Zona de Chequeo de Profesores' },
             { archivo: 'camino_principal.jpeg', titulo: 'Camino Principal' },
             { archivo: 'CUReI.jpeg', titulo: 'CUReI' }
         ]
     }
 ];
 
-// Imagen de respaldo si falta algún archivo .jpeg
+// imagen de respaldo
 function ponerImagenRespaldo(img, nombreArchivo, textoTitulo) {
     if (img.dataset.respaldo === 'si') return;
     img.dataset.respaldo = 'si';
@@ -273,7 +270,7 @@ function cargarTarjetas() {
     });
 }
 
-// Variables del visor
+// Var del visor
 let edificioActual = 0;
 let fotoActual = 0;
 let nivelZoom = 1;
@@ -381,7 +378,7 @@ function marcarMiniaturaActiva() {
     });
 }
 
-// Controles de zoom y arrastre
+//Controles de zoom y arrastre
 function cambiarZoom(cambio) {
     nivelZoom = Math.min(3, Math.max(1, +(nivelZoom + cambio).toFixed(2)));
     if (nivelZoom <= 1) {
@@ -452,13 +449,11 @@ lienzo.addEventListener('touchend', () => {
     lienzo.classList.remove('arrastrando');
 });
 
-// Atajos de teclado
 document.addEventListener('keydown', (e) => {
     if (!visor.classList.contains('abierto')) return;
     if (e.key === 'Escape') cerrarVisor();
     if (e.key === 'ArrowRight') fotoSiguiente();
     if (e.key === 'ArrowLeft') fotoAnterior();
 });
-
 // Cargar todo al abrir la página
 document.addEventListener('DOMContentLoaded', cargarTarjetas);
